@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>🌦 Weather Prediction</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        width: 360px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      input {
+        width: 80%;
+        padding: 8px;
+        margin: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        text-align: center;
+      }
+
+      button {
+        background-color: #0072ff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #005fcc;
+      }
+
+      .result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🌦 Weather Prediction</h1>
+
+      <form action="/predict" method="POST">
+        <input
+          type="number"
+          step="0.1"
+          name="temperature"
+          placeholder="Temperature (°C)"
+          required
+        /><br />
+        <input
+          type="number"
+          step="0.1"
+          name="humidity"
+          placeholder="Humidity (%)"
+          required
+        /><br />
+        <input
+          type="number"
+          step="0.1"
+          name="wind_speed"
+          placeholder="Wind Speed (km/h)"
+          required
+        /><br />
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if result %}
+      <div class="result">{{ result }}</div>
+      {% endif %}
+    </div>
+  </body>
+</html>
